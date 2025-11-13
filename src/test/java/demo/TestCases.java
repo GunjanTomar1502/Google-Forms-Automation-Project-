@@ -9,6 +9,8 @@ import org.openqa.selenium.logging.LoggingPreferences;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
 import java.util.logging.Level;
 // import io.github.bonigarcia.wdm.WebDriverManager;
@@ -16,7 +18,7 @@ import demo.wrappers.Wrappers;
 
 public class TestCases {
     ChromeDriver driver;
-
+    Wrappers wrapper = new Wrappers();
     /*
      * TODO: Write your tests here with testng @Test annotation. 
      * Follow `testCase01` `testCase02`... format or what is provided in instructions
@@ -26,6 +28,27 @@ public class TestCases {
     /*
      * Do not change the provided methods unless necessary, they will help in automation and assessment
      */
+
+    @Test()
+    public void testCase01() throws InterruptedException {
+        System.out.println("Start TestCase: TestCase01");
+        wrapper.openGoogleForm(driver);
+        wrapper.sendTextInput(driver, driver.findElement(By.xpath("//input[@aria-labelledby='i1 i4']")), "Crio Learner");
+        wrapper.sendTextInput(driver, driver.findElement(By.tagName("textarea")), "I want to be the best QA Engineer! "+wrapper.epochTime());
+        wrapper.selectRadioandCheckbox(driver, "0 - 2");
+        wrapper.selectRadioandCheckbox(driver, "Java");
+        wrapper.selectRadioandCheckbox(driver, "Selenium");
+        wrapper.selectRadioandCheckbox(driver, "TestNG");
+        wrapper.clickDropDownButton(driver);
+        wrapper.selectDropDownOption(driver, driver.findElements(By.xpath("//div[contains(@class,'ncFHed')]//span[not(contains(text(),'Choose'))]")), "Ms");
+        wrapper.sendTextInput(driver, driver.findElement(By.xpath("//input[@type='date']")),""+wrapper.computeDate(7));
+        wrapper.sendTextInput(driver, driver.findElement(By.xpath("//input[@aria-label='Hour']")),"07");
+        wrapper.sendTextInput(driver, driver.findElement(By.xpath("//input[@aria-label='Minute']")),"30");
+        wrapper.submitForm(driver);
+        wrapper.checkMessage(driver, driver.findElement(By.xpath("//div[contains(text(),'Automation Wizard!')]")));
+        System.out.println("End TestCase: TestCase01");
+    }
+    
     @BeforeTest
     public void startBrowser()
     {
@@ -47,6 +70,7 @@ public class TestCases {
         driver = new ChromeDriver(options);
 
         driver.manage().window().maximize();
+    
     }
 
     @AfterTest
@@ -54,6 +78,5 @@ public class TestCases {
     {
         driver.close();
         driver.quit();
-
     }
 }
