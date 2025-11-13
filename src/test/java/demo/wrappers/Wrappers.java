@@ -47,6 +47,8 @@ public class Wrappers {
         try{
         WebElement option = driver.findElement(By.xpath("//span[text()='"+value+"']/parent::div/parent::div/preceding-sibling::div"));
         option.click();
+        WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.elementToBeSelected(option));
         System.out.println("Selected option successfully.....");
         } catch (Exception e) {
             e.printStackTrace();
@@ -54,10 +56,12 @@ public class Wrappers {
     }
 
     // Clicking drop down option button 
-    public static void clickDropDownButton(ChromeDriver driver) throws InterruptedException {
+    public static void clickDropDownButton(ChromeDriver driver){
         try {
         WebElement dropDownButton = driver.findElement(By.xpath("//div[@role='listbox']"));
         dropDownButton.click();
+        WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.elementToBeSelected(dropDownButton));
         System.out.println("Clicked on drop down button successfully......");
         } catch (Exception e) {
             e.printStackTrace();
@@ -71,7 +75,7 @@ public class Wrappers {
             String text = dropDownOption.getText();
             if(text.equals(value)){
                 dropDownOption.click();
-                WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
+                WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(5));
                 wait.until(ExpectedConditions.elementToBeSelected(dropDownOption));
                 System.out.println("Selected the option successfully......");
                 break;
@@ -87,6 +91,8 @@ public class Wrappers {
         try {
         WebElement submit = driver.findElement(By.xpath("//span[text()='Submit']"));
         submit.click();
+        WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.elementToBeSelected(submit));
         System.out.println("Submitted form successfully......");
         Thread.sleep(5000);
         } catch (Exception e) {
