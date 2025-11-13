@@ -33,7 +33,7 @@ public class TestCases {
     public void testCase01() throws InterruptedException {
         System.out.println("Start TestCase: TestCase01");
         wrapper.openGoogleForm(driver);
-        System.out.println("wait 1");
+        System.out.println("wait 1"); 
         Thread.sleep(3000);
         wrapper.sendTextInput(driver, driver.findElement(By.xpath("//input[@aria-labelledby='i1 i4']")), "Crio Learner");
         System.out.println("wait 2");
