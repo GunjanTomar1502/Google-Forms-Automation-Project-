@@ -33,8 +33,14 @@ public class TestCases {
     public void testCase01() throws InterruptedException {
         System.out.println("Start TestCase: TestCase01");
         wrapper.openGoogleForm(driver);
+        System.out.println("wait 1");
+        Thread.sleep(3000);
         wrapper.sendTextInput(driver, driver.findElement(By.xpath("//input[@aria-labelledby='i1 i4']")), "Crio Learner");
+        System.out.println("wait 2");
+        Thread.sleep(3000);
         wrapper.sendTextInput(driver, driver.findElement(By.tagName("textarea")), "I want to be the best QA Engineer! "+wrapper.epochTime());
+        System.out.println("wait 3");
+        Thread.sleep(3000);
         wrapper.selectRadioandCheckbox(driver, "0 - 2");
         wrapper.selectRadioandCheckbox(driver, "Java");
         wrapper.selectRadioandCheckbox(driver, "Selenium");
@@ -42,10 +48,18 @@ public class TestCases {
         wrapper.clickDropDownButton(driver);
         wrapper.selectDropDownOption(driver, driver.findElements(By.xpath("//div[contains(@class,'ncFHed')]//span[not(contains(text(),'Choose'))]")), "Ms");
         wrapper.sendTextInput(driver, driver.findElement(By.xpath("//input[@type='date']")),""+wrapper.computeDate(7));
+        System.out.println("wait 4");
+        Thread.sleep(3000);
         wrapper.sendTextInput(driver, driver.findElement(By.xpath("//input[@aria-label='Hour']")),"07");
+        System.out.println("wait 5");
+        Thread.sleep(3000);
         wrapper.sendTextInput(driver, driver.findElement(By.xpath("//input[@aria-label='Minute']")),"30");
+        System.out.println("wait 6");
+        Thread.sleep(3000);
         wrapper.submitForm(driver);
         wrapper.checkMessage(driver, driver.findElement(By.xpath("//div[contains(text(),'Automation Wizard!')]")));
+        System.out.println("wait 7");
+        Thread.sleep(3000);
         System.out.println("End TestCase: TestCase01");
     }
     

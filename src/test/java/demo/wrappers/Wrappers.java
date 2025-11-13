@@ -33,7 +33,7 @@ public class Wrappers {
     }
 
     // to send input in text form.
-    public static void sendTextInput(ChromeDriver driver, WebElement element, String input) {
+    public static void sendTextInput(ChromeDriver driver, WebElement element, String input){
         try{
             element.sendKeys(input);
             System.out.println("Sent input successfully.....");
@@ -47,6 +47,7 @@ public class Wrappers {
         try{
         WebElement option = driver.findElement(By.xpath("//span[text()='"+value+"']/parent::div/parent::div/preceding-sibling::div"));
         option.click();
+        System.out.println("WebDriver wait used......");
         WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(5));
         wait.until(ExpectedConditions.elementToBeSelected(option));
         System.out.println("Selected option successfully.....");
@@ -60,6 +61,7 @@ public class Wrappers {
         try {
         WebElement dropDownButton = driver.findElement(By.xpath("//div[@role='listbox']"));
         dropDownButton.click();
+        System.out.println("WebDriver wait used......");
         WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(5));
         wait.until(ExpectedConditions.elementToBeSelected(dropDownButton));
         System.out.println("Clicked on drop down button successfully......");
@@ -75,6 +77,7 @@ public class Wrappers {
             String text = dropDownOption.getText();
             if(text.equals(value)){
                 dropDownOption.click();
+                System.out.println("WebDriver wait used......");
                 WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(5));
                 wait.until(ExpectedConditions.elementToBeSelected(dropDownOption));
                 System.out.println("Selected the option successfully......");
@@ -87,14 +90,14 @@ public class Wrappers {
     }
 
     // submitting form
-    public static void submitForm(ChromeDriver driver)throws InterruptedException{
+    public static void submitForm(ChromeDriver driver){
         try {
         WebElement submit = driver.findElement(By.xpath("//span[text()='Submit']"));
         submit.click();
+        System.out.println("WebDriver wait used......");
         WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
         wait.until(ExpectedConditions.elementToBeSelected(submit));
         System.out.println("Submitted form successfully......");
-        Thread.sleep(5000);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -119,10 +122,6 @@ public class Wrappers {
     public static String computeDate(int days){
         LocalDate today = LocalDate.now();
         LocalDate targetDate = today.minusDays(days);
-        // int targetDay = targetDate.getDayOfMonth();
-        // int targetMonth = targetDate.getMonthValue();
-        // int targetYear = targetDate.getYear();
-        // formatting date
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd-MM-yyyy");
         String date = targetDate.format(fmt);
         return date;
